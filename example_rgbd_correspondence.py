@@ -62,7 +62,7 @@ def example_manual_usage():
 
     # Step 3: Extract descriptors at these keypoints
     # Note: Replace with your actual image paths
-    source_rgb_path = "images/bear1.jpeg"  # Use existing example image
+    source_rgb_path = "images/handsoap1.png"  # Use existing example image
 
     try:
         source_descriptors = matcher.extract_descriptors_at_keypoints(
@@ -77,7 +77,7 @@ def example_manual_usage():
         return
 
     # Step 4: Find correspondences in target image
-    target_rgb_path = "images/bear2.jpeg"  # Use existing example image
+    target_rgb_path = "images/handsoap2.png"  # Use existing example image
 
     # Create dummy depth image for demonstration
     dummy_depth = np.random.randint(500, 1500, size=(480, 640))  # Random depth in mm
@@ -130,10 +130,10 @@ def example_pipeline_usage():
     try:
         # Run the complete pipeline
         results = rgbd_keypoint_correspondence_pipeline(
-            source_rgb_path="images/bear1.jpeg",
+            source_rgb_path="images/handsoap1.png",
             source_depth_path="dummy_source_depth.npy",
             source_keypoints_3d=source_keypoints_3d,
-            target_rgb_path="images/bear2.jpeg",
+            target_rgb_path="images/handsoap2.png",
             target_depth_path="dummy_target_depth.npy",
             intrinsics=intrinsics,
             depth_scale=1000.0,
@@ -270,6 +270,15 @@ def create_synthetic_rgbd_example():
 if __name__ == "__main__":
     print("RGBD Keypoint Correspondence Examples")
     print("=====================================")
+
+    # import torch
+    # import os
+    # torch.cuda.set_device(0)
+    # torch.cuda.empty_cache()
+    
+    # print("CUDA_VISIBLE_DEVICES:", os.environ.get("CUDA_VISIBLE_DEVICES"))
+    # print("Current device:", torch.cuda.current_device())
+    # print("Device name:", torch.cuda.get_device_name(torch.cuda.current_device()))
 
     # Run examples
     example_manual_usage()

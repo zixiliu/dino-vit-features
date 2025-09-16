@@ -77,7 +77,7 @@ def example_manual_usage_memory_safe():
             print(f"  Point {i}: pixel ({u}, {v})")
 
         # Step 3: Extract descriptors at these keypoints
-        source_rgb_path = "images/bear1.jpeg"  # Use existing example image
+        source_rgb_path = "images/eraser1.png"  # Use existing example image
 
         try:
             print("\nExtracting descriptors...")
@@ -95,7 +95,7 @@ def example_manual_usage_memory_safe():
             return
 
         # Step 4: Find correspondences in target image
-        target_rgb_path = "images/bear2.jpeg"  # Use existing example image
+        target_rgb_path = "images/eraser2.png"  # Use existing example image
 
         # Create dummy depth image for demonstration
         dummy_depth = np.random.randint(
@@ -132,6 +132,9 @@ def example_manual_usage_memory_safe():
             matcher._cleanup_extractor()
         clear_gpu_memory()
         print_gpu_memory_usage("After cleanup: ")
+    
+    print("Manual example completed.")
+    
 
 
 def example_pipeline_usage_memory_safe():
@@ -143,32 +146,32 @@ def example_pipeline_usage_memory_safe():
 
     # Camera intrinsics
     intrinsics = np.array([[525.0, 0.0, 320.0], [0.0, 525.0, 240.0], [0.0, 0.0, 1.0]])
-
+    
     # Source 3D keypoints
     source_keypoints_3d = [
-        np.array([0.1, 0.2, 0.8]),
+        np.array([-0.1, 0.02, 0.8]),
         np.array([-0.1, 0.1, 0.9]),
         np.array([0.0, -0.1, 0.7]),
     ]
 
-    # Create dummy depth files for demonstration
-    dummy_source_depth = np.random.randint(500, 1500, size=(480, 640))
-    dummy_target_depth = np.random.randint(500, 1500, size=(480, 640))
+    # # Create dummy depth files for demonstration
+    # dummy_source_depth = np.random.randint(500, 1500, size=(480, 640))
+    # dummy_target_depth = np.random.randint(500, 1500, size=(480, 640))
 
-    np.save("dummy_source_depth_safe.npy", dummy_source_depth)
-    np.save("dummy_target_depth_safe.npy", dummy_target_depth)
+    # np.save("dummy_source_depth_safe.npy", dummy_source_depth)
+    # np.save("dummy_target_depth_safe.npy", dummy_target_depth)
 
     try:
         # Run the memory-safe pipeline
         results = rgbd_keypoint_correspondence_pipeline_memory_safe(
-            source_rgb_path="images/bear1.jpeg",
-            source_depth_path="dummy_source_depth_safe.npy",
+            source_rgb_path="images/eraser1.png",
+            source_depth_path="images/eraser_depth1.png",
             source_keypoints_3d=source_keypoints_3d,
-            target_rgb_path="images/bear2.jpeg",
-            target_depth_path="dummy_target_depth_safe.npy",
+            target_rgb_path="images/eraser2.png",
+            target_depth_path="images/eraser_depth2.png",
             intrinsics=intrinsics,
             depth_scale=1000.0,
-            similarity_threshold=0.5,
+            similarity_threshold=0.7,
             visualize=True,
             save_visualization="memory_safe_demo.png",
             enable_memory_management=True,
@@ -372,34 +375,40 @@ if __name__ == "__main__":
     # Clear any existing GPU memory
     clear_gpu_memory()
 
-    # Run examples
-    example_manual_usage_memory_safe()
+    # # Run examples
+    # example_manual_usage_memory_safe()
+
+    # import pdb; pdb.set_trace()
+
     example_pipeline_usage_memory_safe()
-    create_synthetic_rgbd_example_memory_safe()
+    import pdb; pdb.set_trace()
+    
+    # create_synthetic_rgbd_example_memory_safe()
+    # import pdb; pdb.set_trace()
 
-    # Test multiple runs to verify no memory accumulation
-    test_multiple_runs()
+    # # Test multiple runs to verify no memory accumulation
+    # test_multiple_runs()
 
-    print("\n=== Final Summary ===")
-    print("This memory-safe version prevents GPU memory accumulation by:")
-    print("1. Using torch.no_grad() during inference")
-    print("2. Explicitly deleting intermediate tensors")
-    print("3. Clearing GPU cache after operations")
-    print("4. Moving results back to CPU when possible")
-    print("5. Proper cleanup in finally blocks")
-    print("6. Lazy initialization and cleanup of extractors")
+    # print("\n=== Final Summary ===")
+    # print("This memory-safe version prevents GPU memory accumulation by:")
+    # print("1. Using torch.no_grad() during inference")
+    # print("2. Explicitly deleting intermediate tensors")
+    # print("3. Clearing GPU cache after operations")
+    # print("4. Moving results back to CPU when possible")
+    # print("5. Proper cleanup in finally blocks")
+    # print("6. Lazy initialization and cleanup of extractors")
 
-    print("\nKey improvements over the original:")
-    print("- Can run multiple times without memory issues")
-    print("- Monitors GPU memory usage")
-    print("- Automatic cleanup and garbage collection")
-    print("- Better error handling with proper resource cleanup")
+    # print("\nKey improvements over the original:")
+    # print("- Can run multiple times without memory issues")
+    # print("- Monitors GPU memory usage")
+    # print("- Automatic cleanup and garbage collection")
+    # print("- Better error handling with proper resource cleanup")
 
-    print_gpu_memory_usage("Final state: ")
+    # print_gpu_memory_usage("Final state: ")
 
-    print("\nTo use with your own data:")
-    print("- Replace image paths with your RGBD image files")
-    print("- Update camera intrinsics with your camera parameters")
-    print("- Adjust depth_scale based on your depth units")
-    print("- Tune similarity_threshold based on your matching requirements")
-    print("- Use enable_memory_management=True to prevent memory issues")
+    # print("\nTo use with your own data:")
+    # print("- Replace image paths with your RGBD image files")
+    # print("- Update camera intrinsics with your camera parameters")
+    # print("- Adjust depth_scale based on your depth units")
+    # print("- Tune similarity_threshold based on your matching requirements")
+    # print("- Use enable_memory_management=True to prevent memory issues")
